@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/` },
     { url: `${baseUrl}/blog` },
     { url: `${baseUrl}/uses` },
+    { url: `${baseUrl}/resume` },
     { url: `${baseUrl}/anime` },
     { url: `${baseUrl}/manga` },
     ...getAllPosts().map((post) => ({

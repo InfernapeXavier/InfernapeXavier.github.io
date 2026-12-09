@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FiArrowUpRight, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { useTheme } from "@/contexts/ThemeContext";
 import styles from "./Navbar.module.css";
 
@@ -16,7 +16,7 @@ const navLinks = [
   { href: "/anime", label: "Anime" },
   { href: "/manga", label: "Manga" },
   { href: "/#contact", label: "Contact" },
-  { href: "https://bit.ly/rohitcresume", label: "Resume", external: true },
+  { href: "/resume", label: "Resume", accent: true },
 ];
 
 export default function Navbar() {
@@ -107,17 +107,11 @@ export default function Navbar() {
                   ? false
                   : undefined
               }
-              className={link.external ? styles.resume : undefined}
+              className={link.accent ? styles.resume : undefined}
               aria-current={pathname === link.href ? "page" : undefined}
-              {...(link.external && {
-                target: "_blank",
-                rel: "noreferrer",
-                "aria-label": "Resume (opens in new tab)",
-              })}
               onClick={() => setIsMenuOpen(false)}
             >
               {link.label}
-              {link.external && <FiArrowUpRight aria-hidden="true" />}
             </Link>
           ))}
         </div>
