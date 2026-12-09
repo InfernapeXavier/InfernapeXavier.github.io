@@ -163,14 +163,12 @@ export default function Home() {
                 </span>
               ))}
             </p>
-            <a
-              href="https://bit.ly/rohitcresume"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/resume"
               className="inline-flex min-h-11 items-center gap-2 text-theme-text underline underline-offset-4"
             >
               Full résumé <FiArrowUpRight aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </AnimateOnScroll>
       </section>
